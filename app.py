@@ -403,7 +403,7 @@ try:
     
         st.dataframe(
             df.head(10),
-            use_container_width=True
+            width = 'stretch'
         )
     
         # =========================================================
@@ -421,7 +421,7 @@ try:
     
         st.dataframe(
             column_info,
-            use_container_width=True
+            width = 'stretch'
         )
     
         # =========================================================
@@ -572,7 +572,7 @@ try:
     
                     st.dataframe(
                         results_df,
-                        use_container_width=True
+                        width = 'stretch'
                     )
                     st.subheader("📊 Model Performance Comparison")
     
