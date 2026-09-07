@@ -14,12 +14,25 @@ import numpy as np
 
 def train_classification_models(X, y, preprocessor, models):
 
+    # Stratified split requires every class to have at least 2 members.
+    # Fall back to a plain (non-stratified) split when that isn't true,
+    # so a dataset with rare/singleton classes doesn't crash the app.
+    class_counts = y.value_counts()
+    can_stratify = class_counts.min() >= 2
+
+    if not can_stratify:
+        rare_classes = class_counts[class_counts < 2].index.tolist()
+        print(
+            f"Warning: classes with fewer than 2 samples found ({rare_classes}). "
+            "Falling back to a non-stratified train/test split."
+        )
+
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
         test_size=0.2,
         random_state=42,
-        stratify=y
+        stratify=y if can_stratify else None
     )
 
     results = []
